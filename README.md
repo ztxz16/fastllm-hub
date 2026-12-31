@@ -2,7 +2,7 @@
 
 在自己的电脑或 GPU 服务器上运行大模型。用桌面和网页管理模型、对话、Agent 与媒体工作台，也可以只用命令行完成部署、调参和测速。
 
-[下载与版本记录](https://github.com/ztxz16/fastllm-hub/releases) · [ModelScope 镜像](https://modelscope.cn/models/huangyuyang/fastllm-hub) · [官网](https://fastllm.com.cn) · [反馈问题](https://github.com/ztxz16/fastllm-hub/issues)
+[下载与版本记录](https://github.com/ztxz16/fastllm-hub/releases) · [官网](https://fastllm.com.cn) · [反馈问题](https://github.com/ztxz16/fastllm-hub/issues)
 
 可以先在[社区配置库](https://fastllm.com.cn/bench/configs/)搜索显卡和模型，查看参数和实测速率。安装后打开「模型库 → 查找配置」或粘贴配置码，核对所需资源再启动。
 
@@ -18,7 +18,7 @@
 
 ### 解压 Ubuntu 绿色包
 
-从 GitHub Releases 或 ModelScope 的 `portable-stable` 目录下载同一版本的压缩包和 `SHA256SUMS`，核对整包后解压。请在空目录操作，升级前保留旧目录中的 Agent 数据。
+从 GitHub Releases 下载同一版本的压缩包和 `SHA256SUMS`，核对整包后解压。请在空目录操作，升级前保留旧目录中的 Agent 数据。
 
 ```sh
 grep '  fastllm-hub-linux-x86_64\.tar\.xz$' SHA256SUMS | sha256sum -c - &&
@@ -106,5 +106,6 @@ Qwen4 启用分层 KV 时使用内存池，请将内存管理保留为自动。�
 
 - 文本模型包括 Qwen4、Muse Glimmer 1.5、NemoChonk Nano、DeepSeek V4.1 Flash 和腾讯混元 Hy4.1 Flash。媒体工作台覆盖图片、视频和世界模型。引擎、硬件与权重版本共同决定可用功能。
 - Agent 包括 FastAgent、DeepSeek Harness、Codex 和 OpenCode。启用相应的文本和媒体模型后，FastAgent 可使用媒体工具。
-- `stable` 为稳定频道，`preview` 为预览频道。可在「运行管理 → 更新中心」检查新版。替换绿色包前先退出运行中的服务，保留原数据目录和 `agents/` 中的用户数据，在新目录解压并验证后再清理旧版。
+- Ubuntu 正式包可在「运行管理 → 更新中心」单独更新引擎、Hub、模型目录和 FastAgent。无桌面环境可运行 `./fastllm-hub update check --json` 查看可用版本，再运行 `./fastllm-hub update install <id>` 更新指定组件。更新 Hub 后请从原入口重新启动。
+- 替换整包前先退出运行中的服务，保留原数据目录和 `agents/` 中的用户数据，在新目录解压并验证后再清理旧版。
 - 此仓库用于分发。请从 Releases 查看已有版本和支持的平台。反馈时请附 Hub 版本、操作系统、显卡、引擎版本和复现命令，请移除密钥、对话和私人路径。
