@@ -4,6 +4,8 @@
 
 [下载与版本记录](https://github.com/ztxz16/fastllm-hub/releases) · [ModelScope 镜像](https://modelscope.cn/models/huangyuyang/fastllm-hub) · [官网](https://fastllm.com.cn) · [反馈问题](https://github.com/ztxz16/fastllm-hub/issues)
 
+可以先在[社区配置库](https://fastllm.com.cn/bench/configs/)搜索显卡和模型，查看参数和实测速率。安装后打开「模型库 → 查找配置」或粘贴配置码，核对所需资源再启动。
+
 ## 选择安装包
 
 | 环境 | 选择方法 |
