@@ -10,11 +10,21 @@
 
 | 环境 | 选择方法 |
 |---|---|
-| Linux x86_64 + NVIDIA | 在推理机器运行 `nvidia-smi --query-gpu=name,compute_cap --format=csv`，按计算能力选择绿色包，例如 8.6 选 `sm86`，12.0 选 `sm120` |
+| Linux x86_64 + NVIDIA | 下载一个 `fastllm-hub-linux-x86_64.tar.xz`，Hub 自动匹配 SM70、75、80、86、89、120 |
 | Windows x64 | 解压客户端包后运行 `FastLLM Hub.exe`，需要 WebView2。本机推理还需要对应的 Windows 引擎 |
 | 本机没有合适的 GPU | 在有 GPU 的 Linux 服务器部署，通过 SSH 使用命令行，或用浏览器打开服务器上的 Hub |
 
-以所选版本实际提供的附件和架构为准。FastDSV41 仅包含在 Linux SM120 包中。FastMAGI2 需要 SM80 或更新架构，生成视频需要另行安装支持 libx264 和 AAC 的 FFmpeg。按发布页的 `SHA256SUMS` 核对文件。保留完整目录结构。Linux 绿色包内含对应架构的引擎、共享运行库和 Agent，模型权重另行下载或导入。
+以所选版本实际提供的附件和架构为准。FastDSV41 目前需要 SM120。FastMAGI2 需要 SM80 或更新架构，生成视频需要另行安装支持 libx264 和 AAC 的 FFmpeg。按发布页的 `SHA256SUMS` 核对文件。保留完整目录结构。Linux 绿色包内含对应架构的引擎、共享运行库和 Agent，模型权重另行下载或导入。
+
+### 解压 Ubuntu 绿色包
+
+从 GitHub Releases 或 ModelScope 的 `portable-stable` 目录下载同一版本的压缩包和 `SHA256SUMS`，核对整包后解压。请在空目录操作，升级前保留旧目录中的 Agent 数据。
+
+```sh
+grep '  fastllm-hub-linux-x86_64\.tar\.xz$' SHA256SUMS | sha256sum -c - &&
+tar -xJf fastllm-hub-linux-x86_64.tar.xz &&
+cd fastllm-hub-linux-x86_64
+```
 
 ## 运行第一个模型
 
